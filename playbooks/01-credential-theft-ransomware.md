@@ -80,10 +80,10 @@ flowchart LR
 SecurityEvent
 | where EventID == 4769
 | where TicketEncryptionType == "0x17"                 // RC4
-| where TargetUserName !endswith "$"                    // exclude machine accounts
+| where TargetUserName !contains "$@"                  // exclude machine accounts (HOST$@DOMAIN)
 | summarize RequestCount = count(),
             Services = make_set(ServiceName)
-            by Account = SubjectUserName, bin(TimeGenerated, 10m)
+            by Account = TargetUserName, bin(TimeGenerated, 10m)
 | where RequestCount >= 10
 | project TimeGenerated, Account, RequestCount, Services
 ```
