@@ -12,7 +12,7 @@
 **Scenario-driven response, detection and governance playbooks for a modern SOC — mapped to MITRE ATT&CK, MITRE ATLAS and the OWASP Top 10 for LLM Applications.**
 
 [![Playbooks](https://img.shields.io/badge/playbooks-10-0B1426?style=flat-square)](#playbook-catalogue)
-[![MITRE ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-27_techniques_·_10%2F14_tactics-C8102E?style=flat-square)](#mitre-attck-enterprise)
+[![MITRE ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-26_techniques_·_11%2F15_tactics-C8102E?style=flat-square)](#mitre-attck-enterprise)
 [![MITRE ATLAS](https://img.shields.io/badge/MITRE_ATLAS-6_techniques-8B5CF6?style=flat-square)](#mitre-atlas-adversarial-ai)
 [![OWASP LLM](https://img.shields.io/badge/OWASP_LLM_Top_10-2025-000000?style=flat-square)](#owasp-top-10-for-llm-applications-2025)
 [![NIST](https://img.shields.io/badge/NIST-CSF_2.0_·_SP_800--61-5A6B7B?style=flat-square)](#nist-csf-20-coverage)
@@ -38,7 +38,7 @@ Ten self-contained playbooks covering identity, network edge, cloud, supply chai
 | Operating model | Escalation flow, RACI, severity/SLA matrix, NIST SP 800-61 lifecycle |
 | Readiness | Scenario-specific tabletop, continuous-improvement loop, design-notes FAQ |
 
-**By the numbers:** 10 playbooks · 27 ATT&CK techniques across 10 of 14 Enterprise tactics · 6 ATLAS techniques · 7 of 10 OWASP LLM risks tested · 44 Mermaid diagrams · 17 detection and policy-as-code blocks.
+**By the numbers:** 10 playbooks · 26 ATT&CK techniques across 11 of 15 Enterprise tactics · 6 ATLAS techniques · 7 of 10 OWASP LLM risks tested · 44 Mermaid diagrams · 17 detection and policy-as-code blocks.
 
 ---
 
@@ -53,9 +53,9 @@ Ten self-contained playbooks covering identity, network edge, cloud, supply chai
 | 05 | [TPRM: Third-Party Data-Partner Compromise](./playbooks/05-tprm-supply-chain.md) | Vendor · supply chain | T1199, T1195.002, T1565.001 | Revoke key · quarantine feed · risk-tiered re-onboarding |
 | 06 | [RCA: The Alert That Fired and Was Silenced](./playbooks/06-root-cause-analysis-silent-suppression.md) | Root cause analysis | T1539, T1550.004, T1213.003, T1567 | Suppression hygiene + RCA closure gates |
 | 07 | [AI Pentesting: Red-Teaming a RAG Copilot](./playbooks/07-ai-pentesting-llm-red-team.md) | AI security testing | AML.T0051.001, AML.T0054, AML.T0056, AML.T0057 | Launch gate on open findings |
-| 08 | [SIEM Tuning: Alert Fatigue Without Losing Coverage](./playbooks/08-siem-tuning-alert-fatigue.md) | Detection engineering | T1110.003, T1078, T1562.001 | Tuning-change gate in CI |
+| 08 | [SIEM Tuning: Alert Fatigue Without Losing Coverage](./playbooks/08-siem-tuning-alert-fatigue.md) | Detection engineering | T1110.003, T1078, T1685 | Tuning-change gate in CI |
 | 09 | [AI Governance: Shadow AI and Data Leakage](./playbooks/09-ai-governance-shadow-ai-data-leakage.md) | AI governance · DLP | T1567, T1552.001 · AML.T0057 | AI-usage gateway |
-| 10 | [When the Logs Go Quiet: Telemetry Silence](./playbooks/10-telemetry-silence-log-source-health.md) | Log-source health | T1562.002, T1562.006, T1562.008, T1070.001 | Silence classification + change closure |
+| 10 | [When the Logs Go Quiet: Telemetry Silence](./playbooks/10-telemetry-silence-log-source-health.md) | Log-source health | T1685, T1685.001, T1685.002, T1685.005 | Silence classification + change closure |
 
 ```mermaid
 flowchart LR
@@ -97,7 +97,8 @@ flowchart LR
 | Execution | — | *Not yet covered — see [Roadmap](#roadmap)* | — |
 | Persistence | 3 | [T1078](https://attack.mitre.org/techniques/T1078/), [T1078.004](https://attack.mitre.org/techniques/T1078/004/), [T1098.001](https://attack.mitre.org/techniques/T1098/001/) | 01, 03, 06, 08 |
 | Privilege Escalation | 3 | [T1078](https://attack.mitre.org/techniques/T1078/), [T1078.004](https://attack.mitre.org/techniques/T1078/004/), [T1098.001](https://attack.mitre.org/techniques/T1098/001/) | 01, 03, 06, 08 |
-| Defense Evasion | 8 | [T1078](https://attack.mitre.org/techniques/T1078/), [T1078.004](https://attack.mitre.org/techniques/T1078/004/), [T1562.001](https://attack.mitre.org/techniques/T1562/001/), [T1562.002](https://attack.mitre.org/techniques/T1562/002/), [T1562.006](https://attack.mitre.org/techniques/T1562/006/), [T1562.008](https://attack.mitre.org/techniques/T1562/008/), [T1070.001](https://attack.mitre.org/techniques/T1070/001/), [T1550.004](https://attack.mitre.org/techniques/T1550/004/) | 01, 03, 06, 08, 10 |
+| Stealth | 2 | [T1078](https://attack.mitre.org/techniques/T1078/), [T1078.004](https://attack.mitre.org/techniques/T1078/004/) | 01, 03, 08 |
+| Defense Impairment | 4 | [T1685](https://attack.mitre.org/techniques/T1685/), [T1685.001](https://attack.mitre.org/techniques/T1685/001/), [T1685.002](https://attack.mitre.org/techniques/T1685/002/), [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | 08, 10 |
 | Credential Access | 4 | [T1110.003](https://attack.mitre.org/techniques/T1110/003/), [T1558.003](https://attack.mitre.org/techniques/T1558/003/), [T1539](https://attack.mitre.org/techniques/T1539/), [T1552.001](https://attack.mitre.org/techniques/T1552/001/) | 01, 06, 08, 09 |
 | Discovery | 3 | [T1087](https://attack.mitre.org/techniques/T1087/), [T1018](https://attack.mitre.org/techniques/T1018/), [T1526](https://attack.mitre.org/techniques/T1526/) | 01, 03 |
 | Lateral Movement | 2 | [T1550.004](https://attack.mitre.org/techniques/T1550/004/), [T1021.002](https://attack.mitre.org/techniques/T1021/002/) | 01, 06 |
@@ -107,7 +108,7 @@ flowchart LR
 | Impact | 3 | [T1486](https://attack.mitre.org/techniques/T1486/), [T1498](https://attack.mitre.org/techniques/T1498/), [T1565.001](https://attack.mitre.org/techniques/T1565/001/) | 01, 02, 05 |
 
 <details>
-<summary><b>Full technique index (27 techniques)</b></summary>
+<summary><b>Full technique index (26 techniques)</b></summary>
 
 | ID | Technique | Tactic(s) | Playbook(s) |
 |---|---|---|---|
@@ -115,15 +116,14 @@ flowchart LR
 | [T1190](https://attack.mitre.org/techniques/T1190/) | Exploit Public-Facing Application | Initial Access | [02](./playbooks/02-waf-ddos-data-integrity.md) |
 | [T1199](https://attack.mitre.org/techniques/T1199/) | Trusted Relationship | Initial Access | [05](./playbooks/05-tprm-supply-chain.md) |
 | [T1195.002](https://attack.mitre.org/techniques/T1195/002/) | Supply Chain Compromise: Compromise Software Supply Chain | Initial Access | [05](./playbooks/05-tprm-supply-chain.md) |
-| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access · Persistence · Privilege Escalation · Defense Evasion | [01](./playbooks/01-credential-theft-ransomware.md), [08](./playbooks/08-siem-tuning-alert-fatigue.md) |
-| [T1078.004](https://attack.mitre.org/techniques/T1078/004/) | Valid Accounts: Cloud Accounts | Initial Access · Persistence · Privilege Escalation · Defense Evasion | [03](./playbooks/03-cspm-cloud-exposure.md) |
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access · Persistence · Privilege Escalation · Stealth | [01](./playbooks/01-credential-theft-ransomware.md), [08](./playbooks/08-siem-tuning-alert-fatigue.md) |
+| [T1078.004](https://attack.mitre.org/techniques/T1078/004/) | Valid Accounts: Cloud Accounts | Initial Access · Persistence · Privilege Escalation · Stealth | [03](./playbooks/03-cspm-cloud-exposure.md) |
 | [T1098.001](https://attack.mitre.org/techniques/T1098/001/) | Account Manipulation: Additional Cloud Credentials | Persistence · Privilege Escalation | [06](./playbooks/06-root-cause-analysis-silent-suppression.md) |
-| [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | Impair Defenses: Disable or Modify Tools | Defense Evasion | [08](./playbooks/08-siem-tuning-alert-fatigue.md) |
-| [T1562.002](https://attack.mitre.org/techniques/T1562/002/) | Impair Defenses: Disable Windows Event Logging | Defense Evasion | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
-| [T1562.006](https://attack.mitre.org/techniques/T1562/006/) | Impair Defenses: Indicator Blocking | Defense Evasion | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
-| [T1562.008](https://attack.mitre.org/techniques/T1562/008/) | Impair Defenses: Disable or Modify Cloud Logs | Defense Evasion | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
-| [T1070.001](https://attack.mitre.org/techniques/T1070/001/) | Indicator Removal: Clear Windows Event Logs | Defense Evasion | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
-| [T1550.004](https://attack.mitre.org/techniques/T1550/004/) | Use Alternate Authentication Material: Web Session Cookie | Defense Evasion · Lateral Movement | [06](./playbooks/06-root-cause-analysis-silent-suppression.md) |
+| [T1685](https://attack.mitre.org/techniques/T1685/) | Disable or Modify Tools | Defense Impairment | [08](./playbooks/08-siem-tuning-alert-fatigue.md), [10](./playbooks/10-telemetry-silence-log-source-health.md) |
+| [T1685.001](https://attack.mitre.org/techniques/T1685/001/) | Disable or Modify Tools: Disable or Modify Windows Event Log | Defense Impairment | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
+| [T1685.002](https://attack.mitre.org/techniques/T1685/002/) | Disable or Modify Tools: Disable or Modify Cloud Log | Defense Impairment | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
+| [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Disable or Modify Tools: Clear Windows Event Logs | Defense Impairment | [10](./playbooks/10-telemetry-silence-log-source-health.md) |
+| [T1550.004](https://attack.mitre.org/techniques/T1550/004/) | Use Alternate Authentication Material: Web Session Cookie | Lateral Movement | [06](./playbooks/06-root-cause-analysis-silent-suppression.md) |
 | [T1110.003](https://attack.mitre.org/techniques/T1110/003/) | Brute Force: Password Spraying | Credential Access | [01](./playbooks/01-credential-theft-ransomware.md), [08](./playbooks/08-siem-tuning-alert-fatigue.md) |
 | [T1558.003](https://attack.mitre.org/techniques/T1558/003/) | Steal or Forge Kerberos Tickets: Kerberoasting | Credential Access | [01](./playbooks/01-credential-theft-ransomware.md) |
 | [T1539](https://attack.mitre.org/techniques/T1539/) | Steal Web Session Cookie | Credential Access | [06](./playbooks/06-root-cause-analysis-silent-suppression.md) |
@@ -292,7 +292,7 @@ Planned playbooks, chosen to close the ATT&CK and OWASP LLM gaps above:
 
 ## Disclaimer
 
-Organisations and incidents are **illustrative composites**, not real reported breaches. Detection queries and guardrail logic are realistic and adaptable, not drop-in production code. ATT&CK and ATLAS identifiers reflect the versions current at writing; regulatory timelines (CERT-In, SEBI CSCRF, exchange circulars) are revised periodically — confirm against current publications before relying on them.
+Organisations and incidents are **illustrative composites**, not real reported breaches. Detection queries and guardrail logic are realistic and adaptable, not drop-in production code. ATT&CK identifiers follow v20 (which split Defense Evasion into Stealth and Defense Impairment); ATLAS identifiers reflect the version current at writing; regulatory timelines (CERT-In, SEBI CSCRF, exchange circulars) are revised periodically — confirm against current publications before relying on them.
 
 ---
 

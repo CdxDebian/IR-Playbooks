@@ -216,7 +216,7 @@ flowchart LR
 | Tactic | Technique | ID | Detection opportunity | Fired? |
 |---|---|---|---|---|
 | Credential Access | Steal Web Session Cookie | T1539 | Real-time infostealer-log TI matching | No (daily batch) |
-| Defense Evasion / Lateral Movement | Use Alternate Authentication Material: Web Session Cookie | T1550.004 | Impossible travel; ASN change mid-session | **Fired, then suppressed** |
+| Lateral Movement | Use Alternate Authentication Material: Web Session Cookie | T1550.004 | Impossible travel; ASN change mid-session | **Fired, then suppressed** |
 | Persistence | Account Manipulation: Additional Cloud Credentials | T1098.001 | Token creation within 60 min of a risky sign-in | No rule |
 | Collection | Data from Information Repositories: Code Repositories | T1213.003 | Clone volume vs the user's own baseline | Hunt only |
 | Exfiltration | Exfiltration Over Web Service | T1567 | Egress volume per identity | No rule |

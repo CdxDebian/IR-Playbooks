@@ -159,7 +159,7 @@ flowchart LR
 | Tactic | Technique | ID |
 |---|---|---|
 | Collection | Data from Cloud Storage | T1530 |
-| Persistence/Defense Evasion | Valid Accounts: Cloud Accounts | T1078.004 |
+| Persistence/Stealth | Valid Accounts: Cloud Accounts | T1078.004 |
 | Discovery | Cloud Service Discovery (opportunistic scanners) | T1526 |
 
 ## Appendix B — Severity / SLA Matrix

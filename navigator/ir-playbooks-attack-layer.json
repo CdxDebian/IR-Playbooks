@@ -1,7 +1,7 @@
 {
   "name": "IR-Playbooks \u2014 ATT&CK coverage",
   "versions": {
-    "attack": "17",
+    "attack": "20",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
@@ -131,7 +131,7 @@
     },
     {
       "techniqueID": "T1078",
-      "tactic": "defense-evasion",
+      "tactic": "stealth",
       "score": 2,
       "comment": "Playbook 01 \u2014 Credential Theft \u2192 Ransomware, 08 \u2014 SIEM Tuning",
       "enabled": true,
@@ -187,7 +187,7 @@
     },
     {
       "techniqueID": "T1078.004",
-      "tactic": "defense-evasion",
+      "tactic": "stealth",
       "score": 1,
       "comment": "Playbook 03 \u2014 CSPM Cloud Exposure",
       "enabled": true,
@@ -228,22 +228,22 @@
       ]
     },
     {
-      "techniqueID": "T1562.001",
-      "tactic": "defense-evasion",
-      "score": 1,
-      "comment": "Playbook 08 \u2014 SIEM Tuning",
+      "techniqueID": "T1685",
+      "tactic": "defense-impairment",
+      "score": 2,
+      "comment": "Playbook 08 \u2014 SIEM Tuning, 10 \u2014 Telemetry Silence",
       "enabled": true,
       "showSubtechniques": true,
       "metadata": [
         {
           "name": "playbooks",
-          "value": "08"
+          "value": "08, 10"
         }
       ]
     },
     {
-      "techniqueID": "T1562.002",
-      "tactic": "defense-evasion",
+      "techniqueID": "T1685.001",
+      "tactic": "defense-impairment",
       "score": 1,
       "comment": "Playbook 10 \u2014 Telemetry Silence",
       "enabled": true,
@@ -256,8 +256,8 @@
       ]
     },
     {
-      "techniqueID": "T1562.006",
-      "tactic": "defense-evasion",
+      "techniqueID": "T1685.002",
+      "tactic": "defense-impairment",
       "score": 1,
       "comment": "Playbook 10 \u2014 Telemetry Silence",
       "enabled": true,
@@ -270,8 +270,8 @@
       ]
     },
     {
-      "techniqueID": "T1562.008",
-      "tactic": "defense-evasion",
+      "techniqueID": "T1685.005",
+      "tactic": "defense-impairment",
       "score": 1,
       "comment": "Playbook 10 \u2014 Telemetry Silence",
       "enabled": true,
@@ -280,34 +280,6 @@
         {
           "name": "playbooks",
           "value": "10"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1070.001",
-      "tactic": "defense-evasion",
-      "score": 1,
-      "comment": "Playbook 10 \u2014 Telemetry Silence",
-      "enabled": true,
-      "showSubtechniques": true,
-      "metadata": [
-        {
-          "name": "playbooks",
-          "value": "10"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1550.004",
-      "tactic": "defense-evasion",
-      "score": 1,
-      "comment": "Playbook 06 \u2014 RCA: Silenced Alert",
-      "enabled": true,
-      "showSubtechniques": true,
-      "metadata": [
-        {
-          "name": "playbooks",
-          "value": "06"
         }
       ]
     },

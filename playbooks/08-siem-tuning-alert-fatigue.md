@@ -211,7 +211,7 @@ flowchart LR
 |---|---|---|
 | MITRE ATT&CK | Brute Force: Password Spraying — T1110.003 | The behaviour the noisy rule exists to catch |
 | MITRE ATT&CK | Valid Accounts — T1078 | What a missed spray turns into |
-| MITRE ATT&CK | Impair Defenses: Disable or Modify Tools — T1562.001 | Attackers abusing known exclusions/allowlists |
+| MITRE ATT&CK | Disable or Modify Tools — T1685 | Attackers abusing known exclusions/allowlists |
 | NIST CSF 2.0 | DE.CM (continuous monitoring) · DE.AE (adverse event analysis) | Detection quality |
 | ISO/IEC 27001:2022 | A.8.15 Logging · A.8.16 Monitoring activities | Monitoring effectiveness evidence |
 | SEBI CSCRF | Detect function — SOC efficacy | Tuning records evidence a functioning SOC |

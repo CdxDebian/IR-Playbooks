@@ -1,7 +1,7 @@
 ---
 title: "Playbook 10 — Detection Engineering: When the Logs Go Quiet"
 description: "Response playbook for log sources that stop reporting to the SIEM, separating a benign pipeline failure from deliberate log tampering, with blind-window hunting and audit-ready gap records."
-tags: [detection-engineering, log-source-health, siem, defense-evasion, mitre-attack, cert-in, sebi-cscrf, policy-as-code]
+tags: [detection-engineering, log-source-health, siem, defense-impairment, mitre-attack, cert-in, sebi-cscrf, policy-as-code]
 author: Rahul Shrivastava
 last_updated: 2026-10-04
 ---
@@ -30,7 +30,7 @@ flowchart LR
     A["Log source silent<br/>beyond expected interval"] --> B{"Explained by a<br/>registered change?"}
     B -- "Yes — firewall<br/>firmware upgrade" --> C["Restore forwarding,<br/>backfill from local buffer"]
     C --> D["Hunt the blind window,<br/>record the gap for audit"]
-    B -- "No — DC-02, plus<br/>4719 audit-policy change" --> E["Treat as defence evasion<br/>ATT&CK T1562.002 · T1070.001"]
+    B -- "No — DC-02, plus<br/>4719 audit-policy change" --> E["Treat as defence evasion<br/>ATT&CK T1685.001 · T1685.005"]
     E --> F["P1 incident → isolate,<br/>preserve, Playbook 01"]
 
     style E fill:#7d2d2d,color:#fff
@@ -213,10 +213,10 @@ Expected intervals are reviewed quarterly from hour-of-week baselines, so bursty
 
 | Framework | Item | ID / Ref |
 |---|---|---|
-| MITRE ATT&CK | Impair Defenses: Disable Windows Event Logging | T1562.002 |
-| MITRE ATT&CK | Indicator Removal: Clear Windows Event Logs | T1070.001 |
-| MITRE ATT&CK | Impair Defenses: Indicator Blocking | T1562.006 |
-| MITRE ATT&CK | Impair Defenses: Disable or Modify Cloud Logs | T1562.008 |
+| MITRE ATT&CK | Disable or Modify Tools: Disable or Modify Windows Event Log | T1685.001 |
+| MITRE ATT&CK | Disable or Modify Tools: Clear Windows Event Logs | T1685.005 |
+| MITRE ATT&CK | Disable or Modify Tools | T1685 |
+| MITRE ATT&CK | Disable or Modify Tools: Disable or Modify Cloud Log | T1685.002 |
 | NIST CSF 2.0 | DE.CM — continuous monitoring | Health rules |
 | ISO/IEC 27001:2022 | A.8.15 Logging · A.8.16 Monitoring · A.8.17 Clock synchronisation | Gap records, NTP |
 | CERT-In Directions (2022) | 180-day ICT log retention in India; NTP synchronisation | Retention evidence |
